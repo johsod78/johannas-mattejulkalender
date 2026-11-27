@@ -35,7 +35,31 @@
         if(!customContent[record.calendar])customContent[record.calendar]={};
         customContent[record.calendar][record.day]=record.door;
       });
-      // Importa äldre utkast som tidigare sparades i localStorage.
+
+      // Återställ innehåll från den äldre versionens IndexedDB-lagring.
+      // Den gamla versionen sparade hela objektet under drafts/"content".
+      // Vi kopierar bara luckor som saknas och lämnar originalet orört.
+      if(db.objectStoreNames.contains("drafts")){
+        const legacy=await new Promise(function(resolve,reject){
+          const tx=db.transaction("drafts","readonly");
+          const req=tx.objectStore("drafts").get("content");
+          req.onsuccess=function(){resolve(req.result||null);};
+          req.onerror=function(){reject(req.error);};
+        });
+        if(legacy && typeof legacy==="object"){
+          for(const key of Object.keys(legacy)){
+            if(!customContent[key])customContent[key]={};
+            for(const day of Object.keys(legacy[key]||{})){
+              if(!customContent[key][day]){
+                customContent[key][day]=legacy[key][day];
+                await writeSavedDoor(db,key,Number(day),legacy[key][day]);
+              }
+            }
+          }
+        }
+      }
+
+      // Importa även äldre utkast som tidigare sparades i localStorage.
       try{
         const old=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
         for(const key of Object.keys(old)){
