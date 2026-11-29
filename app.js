@@ -4,7 +4,20 @@
   const grid=document.getElementById("door-grid");
   const dialog=document.getElementById("door-dialog");
   let selectedCalendar="";
-  const positions={14:[42.6,30.6],3:[50,30.6],21:[57.3,30.6],6:[28.1,39.6],18:[36.9,39.6],2:[45.5,39.6],9:[54,39.6],24:[63.1,39.6],11:[71.9,39.6],1:[28.1,49.6],15:[36.9,49.6],8:[63.1,49.6],4:[71.9,49.6],19:[28.1,59.7],7:[36.9,59.7],22:[63.1,59.7],13:[71.9,59.7],17:[28.1,69.6],20:[36.9,69.6],5:[63.1,69.6],12:[71.9,69.6],16:[28.1,79.5],23:[36.9,79.5],10:[63.1,79.5]};
+  const positions={
+    lagstadiet:{
+      1:[31.5,47.2],2:[68.8,15.5],3:[29.7,19.3],4:[67.5,48.2],5:[41.7,84],6:[13.1,46.5],
+      7:[56.2,44.9],8:[93.5,33.8],9:[31.1,33.8],10:[56.3,62.8],11:[79.1,62.3],12:[9.1,63.4],
+      13:[67.8,77],14:[24.8,61.4],15:[80.1,33.8],16:[67.7,35.8],17:[12.5,13.6],18:[45.7,27.5],
+      19:[93.4,53.5],20:[81.4,14.5],21:[11.3,81],22:[11.7,31],23:[26.6,76],24:[40.8,63]
+    },
+    mellanstadiet:{
+      1:[31.1,46.5],2:[68.5,15.5],3:[29.6,19.3],4:[80.2,33.8],5:[41.7,84],6:[13.1,46.5],
+      7:[67.7,47.8],8:[79.2,62.3],9:[31.1,33.8],10:[56.2,44.5],11:[67.5,77],12:[9.1,63.4],
+      13:[91.8,77],14:[24.8,61.4],15:[93.8,33.8],16:[67.7,35.8],17:[12.5,13.6],18:[45.7,27.5],
+      19:[93.4,53.5],20:[81.4,14.5],21:[11.3,81],22:[11.7,31],23:[26.6,76],24:[40.8,63]
+    }
+  };
   const STORAGE_KEY="johannas-mattejulkalender-content-v1";
   let customContent={};
   function openContentDB(){
@@ -102,9 +115,11 @@
     document.getElementById("calendar-title").textContent=data.title;
     document.getElementById("calendar-description").textContent=data.description;
     document.getElementById("calendar-eyebrow").textContent=key==="lagstadiet"?"FÖRSKOLEKLASS–ÅRSKURS 3":"ÅRSKURS 4–6";
+    document.querySelector(".house-image").src=key==="lagstadiet"?"low_calendar.jpg":"mid_calendar_korrigerad.jpg";
+    document.querySelector(".house-image").alt=key==="lagstadiet"?"Julby med 24 numrerade luckor för F–3":"Julby med 24 numrerade luckor för årskurs 4–6";
     grid.replaceChildren();
-    Object.keys(positions).forEach(function(n){
-      const day=Number(n),p=positions[n],button=document.createElement("button");
+    Object.keys(positions[key]).forEach(function(n){
+      const day=Number(n),p=positions[key][n],button=document.createElement("button");
       button.className="door";button.type="button";button.style.left=p[0]+"%";button.style.top=p[1]+"%";
       button.setAttribute("aria-label","Lucka "+day);
       button.addEventListener("click",function(){showDoor(day);});grid.append(button);
