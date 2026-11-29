@@ -112,9 +112,9 @@
     selectedCalendar=key;
     const data=window.CALENDAR_CONTENT[key];
     home.hidden=true;document.getElementById("editor-view").hidden=true;calendar.hidden=false;
-    document.getElementById("calendar-title").textContent=data.title;
-    document.getElementById("calendar-description").textContent=data.description;
-    document.getElementById("calendar-eyebrow").textContent=key==="lagstadiet"?"FÖRSKOLEKLASS–ÅRSKURS 3":"ÅRSKURS 4–6";
+    document.getElementById("calendar-title").textContent="Mattejulkalender";
+    document.getElementById("calendar-description").textContent="";
+    document.getElementById("calendar-eyebrow").textContent="";
     document.querySelector(".house-image").src=key==="lagstadiet"?"low_calendar.jpg":"mid_calendar_korrigerad.jpg";
     document.querySelector(".house-image").alt=key==="lagstadiet"?"Julby med 24 numrerade luckor för F–3":"Julby med 24 numrerade luckor för årskurs 4–6";
     grid.replaceChildren();
