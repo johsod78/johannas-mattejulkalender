@@ -120,7 +120,7 @@
     grid.replaceChildren();
     Object.keys(positions[key]).forEach(function(n){
       const day=Number(n),p=positions[key][n],button=document.createElement("button");
-      button.className="door";button.type="button";button.style.left=p[0]+"%";button.style.top=p[1]+"%";
+      button.className="door";button.type="button";button.disabled=false;button.style.pointerEvents="auto";button.style.cursor="pointer";button.style.left=p[0]+"%";button.style.top=p[1]+"%";
       button.setAttribute("aria-label","Lucka "+day);
       button.addEventListener("click",function(){showDoor(day);});grid.append(button);
     });
